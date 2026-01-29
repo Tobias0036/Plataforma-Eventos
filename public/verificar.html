@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Código | Estudio Canx</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fffbf0', 100: '#fef2c7', 200: '#fde047', 500: '#d99f07', 600: '#b48303', 700: '#855a0b', 900: '#422006' },
+                        success: '#22c55e',
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    animation: { 'fade-in-up': 'fadeInUp 0.8s ease-out forwards' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .otp-input { letter-spacing: 0.5em; font-variant-numeric: tabular-nums; }
+        
+        /* Toastify Customizado */
+        .toastify {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px; font-weight: 600;
+            padding: 16px 24px; max-width: 480px; min-width: 320px; width: auto;
+            border-radius: 12px; box-shadow: 0 15px 30px -5px rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 16px; 
+            transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .toast-icon { width: 22px; height: 22px; flex-shrink: 0; opacity: 0.95; }
+        .toast-text { flex-grow: 1; line-height: 1.5; }
+        .toast-close { opacity: 0.6; padding: 4px; margin-left: 8px; cursor: pointer; display: flex; align-items: center; }
+        .toast-close:hover { opacity: 1; transform: scale(1.1); }
+    </style>
+</head>
+<body class="h-screen w-full bg-white overflow-hidden flex">
+
+    <div class="hidden lg:flex w-1/2 relative bg-slate-900 text-white flex-col justify-end p-12 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1920&auto=format&fit=crop" 
+             class="absolute inset-0 w-full h-full object-cover opacity-50 hover:scale-105 transition-transform duration-[20s]">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-brand-900/40 to-transparent"></div>
+        <div class="relative z-10 max-w-lg animate-fade-in-up">
+            <h1 class="text-4xl font-bold leading-tight mb-4 text-white">
+                Verifique a sua <span class="text-brand-500">identidade.</span>
+            </h1>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                Protegemos a sua conta com autenticação de dois fatores para garantir total segurança.
+            </p>
+        </div>
+    </div>
+
+    <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-8 bg-white overflow-y-auto">
+        <div class="w-full max-w-sm animate-fade-in-up" style="animation-delay: 0.1s;">
+            
+            <a id="backLink" href="#" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-brand-600 transition-colors mb-8 group">
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Voltar
+            </a>
+
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center p-4 bg-brand-50 text-brand-600 rounded-full mb-4 shadow-sm">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Código de Verificação</h2>
+                <p class="mt-2 text-sm text-slate-500">Introduza o código de 6 dígitos enviado para:</p>
+                <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-bold border border-slate-200">
+                    <i data-lucide="mail" class="w-3 h-3"></i> <span id="userEmailDisplay">carregando...</span>
+                </div>
+            </div>
+
+            <form id="otpForm" class="space-y-6">
+                <div>
+                    <div class="relative group">
+                        <input type="text" id="otpCode" required maxlength="6"
+                            class="otp-input block w-full py-4 text-center text-2xl font-bold tracking-[0.5em] border-2 border-slate-200 rounded-xl text-slate-900 placeholder-slate-300 focus:outline-none focus:border-brand-500 focus:ring-0 transition-all bg-white" 
+                            placeholder="000000" autocomplete="one-time-code">
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-2">Insira apenas os números</p>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                    class="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-lg shadow-brand-500/30 text-sm font-bold text-white bg-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                    <span>Verificar</span> <i data-lucide="check-circle" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-sm text-slate-600 mb-1">Não recebeu o código?</p>
+                <button id="resendBtn" disabled onclick="reenviarCodigo()"
+                    class="text-sm font-bold text-slate-400 cursor-not-allowed transition-colors flex items-center justify-center gap-2 mx-auto w-full">
+                    <span>Reenviar código</span> <span id="timer" class="font-mono text-brand-600">(00:30)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    lucide.createIcons();
+
+    // 1. DADOS INICIAIS (Executado imediatamente)
+    const email = localStorage.getItem('reset_email');
+    const mode = localStorage.getItem('otp_mode'); 
+    
+    // Se não houver email, mandar de volta para login por segurança
+    if (!email) {
+        window.location.href = 'login.html';
+    } else {
+        document.getElementById('userEmailDisplay').innerText = email;
+    }
+
+    // 2. AJUSTE DE NAVEGAÇÃO E TÍTULOS
+    const backBtn = document.getElementById('backLink');
+
+    if (mode === 'activation') {
+        // Modo: Criar Conta
+        document.querySelector('h2').innerText = "Ativar Conta";
+        document.querySelector('p.mt-2').innerText = "Para concluir o registo, insira o código enviado para:";
+        
+        // Botão voltar manda para Register
+        backBtn.href = "register.html";
+        backBtn.innerHTML = '<i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Voltar ao Registo';
+    } else {
+        // Modo: Recuperar Senha (Padrão)
+        backBtn.href = "recuperar.html";
+        backBtn.innerHTML = '<i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Voltar';
+    }
+    lucide.createIcons();
+
+    // --- FUNÇÃO DE TOAST ---
+    function showToast(message, type = 'success') {
+        const checkIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="toast-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        const errorIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="toast-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>`;
+        const infoIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="toast-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>`;
+
+        let bg = type === 'success' ? "linear-gradient(135deg, #059669, #10b981)" : (type === 'error' ? "linear-gradient(135deg, #991b1b, #ef4444)" : "linear-gradient(135deg, #b48303, #fbbf24)");
+        let iconSvg = type === 'success' ? checkIcon : (type === 'error' ? errorIcon : infoIcon);
+
+        const content = `<div style="display: flex; align-items: center; gap: 12px;">&nbsp;&nbsp;${iconSvg}<span class="toast-text">${message}</span></div>`;
+
+        Toastify({
+            text: content, escapeMarkup: false, duration: 6000, close: true, gravity: "top", position: "right", stopOnFocus: true,
+            style: { background: bg, color: "#fff" }, className: "toast-close"
+        }).showToast();
+    }
+
+    // 3. TIMER & REENVIAR
+    let timeLeft = 30;
+    const timerDisplay = document.getElementById('timer');
+    const resendBtn = document.getElementById('resendBtn');
+
+    function startTimer() {
+        timeLeft = 30;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('text-slate-400', 'cursor-not-allowed');
+        resendBtn.classList.remove('text-brand-600', 'hover:underline', 'cursor-pointer');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            const seconds = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+            timerDisplay.innerText = `(00:${seconds})`;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerDisplay.innerText = '';
+                resendBtn.disabled = false;
+                resendBtn.classList.remove('text-slate-400', 'cursor-not-allowed');
+                resendBtn.classList.add('text-brand-600', 'hover:underline', 'cursor-pointer');
+                resendBtn.innerHTML = 'Reenviar código agora';
+            }
+        }, 1000);
+    }
+    startTimer();
+
+    async function reenviarCodigo() {
+        resendBtn.innerHTML = '<span class="animate-spin mr-2"></span> A enviar...';
+        resendBtn.disabled = true;
+        
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/resend-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                showToast("Novo código enviado!", "success");
+                resendBtn.innerHTML = 'Reenviar código <span id="timer" class="font-mono text-brand-600 ml-1">(00:30)</span>';
+                startTimer(); 
+            } else {
+                throw new Error(data.message || "Erro ao reenviar.");
+            }
+        } catch (error) {
+            showToast(error.message, "error");
+            resendBtn.disabled = false;
+            resendBtn.classList.add('text-brand-600', 'hover:underline', 'cursor-pointer');
+            resendBtn.innerHTML = 'Reenviar código agora';
+        }
+    }
+
+    // 4. SUBMISSÃO DO CÓDIGO
+    document.getElementById('otpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const code = document.getElementById('otpCode').value;
+        const originalText = btn.innerHTML;
+
+        if(code.length < 6) return showToast("O código deve ter 6 dígitos.", "brand");
+
+        btn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Verificando...';
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+
+        let endpoint = mode === 'activation' 
+            ? 'http://localhost:3000/api/auth/confirm-account'
+            : 'http://localhost:3000/api/auth/verify-otp';
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, code })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                btn.innerHTML = '<i data-lucide="check" class="w-5 h-5 mr-2"></i> Confirmado!';
+                lucide.createIcons();
+                btn.classList.replace('bg-brand-500', 'bg-success'); 
+
+                showToast(mode === 'activation' ? 'Conta ativada com sucesso!' : 'Código correto!', 'success');
+                
+                setTimeout(() => {
+                    if (mode === 'activation') {
+                        localStorage.removeItem('otp_mode'); 
+                        localStorage.removeItem('reset_email');
+                        window.location.href = 'login.html';
+                    } else {
+                        window.location.href = 'nova-senha.html'; 
+                    }
+                }, 1500);
+            } else {
+                throw new Error(data.message || 'Código inválido');
+            }
+        } catch (error) {
+            showToast(error.message || "Erro na conexão.", "error");
+            btn.innerHTML = originalText;
+            lucide.createIcons();
+            btn.disabled = false;
+            btn.classList.remove('opacity-75');
+        }
+    });
+    </script>
+</body>
+</html>

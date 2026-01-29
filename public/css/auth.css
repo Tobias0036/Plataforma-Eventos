@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #047857; /* Verde Canx */
+    --primary-hover: #065f46;
+    --bg-input: #f8fafc;
+    --border-input: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden; /* Evita scroll na tela de login */
+}
+
+/* --- LAYOUT DIVIDIDO (Split Screen) --- */
+.auth-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* Lado Esquerdo: Imagem Artística */
+.auth-banner {
+    flex: 1.2; /* Ocupa um pouco mais de metade */
+    background-image: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    color: white;
+}
+
+/* Máscara escura sobre a imagem para ler o texto */
+.auth-banner::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1));
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+}
+
+/* Lado Direito: Formulário */
+.auth-form-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 2rem;
+    overflow-y: auto; /* Permite scroll se a tela for muito pequena */
+}
+
+.auth-form-content {
+    width: 100%;
+    max-width: 400px; /* Largura ideal para leitura */
+}
+
+/* --- COMPONENTES PREMIUM --- */
+
+/* Títulos */
+.auth-title { font-size: 1.75rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; }
+.auth-subtitle { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+/* Inputs Modernos */
+.form-floating-custom { position: relative; margin-bottom: 1.25rem; }
+
+.form-control-custom {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--border-input);
+    border-radius: 10px;
+    background-color: var(--bg-input);
+    transition: all 0.2s ease;
+    color: var(--text-main);
+}
+
+.form-control-custom:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.1); /* Anel suave verde */
+}
+
+/* Labels que flutuam ou ficam dentro (placeholder style) */
+.form-control-custom::placeholder { color: #94a3b8; }
+
+/* Botão Principal */
+.btn-primary-custom {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(4, 120, 87, 0.2);
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px); /* Efeito subtil de elevação */
+    box-shadow: 0 6px 16px rgba(4, 120, 87, 0.3);
+}
+
+.btn-primary-custom:active { transform: translateY(0); }
+
+/* Links */
+.auth-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.auth-link:hover { text-decoration: underline; }
+
+/* Logo Mobile (Só aparece em telas pequenas) */
+.mobile-logo { display: none; margin-bottom: 2rem; }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    .auth-banner { display: none; } /* Esconde a imagem em tablets/mobile */
+    .auth-form-wrapper { flex: 1; padding: 1.5rem; justify-content: flex-start; padding-top: 3rem; }
+    .mobile-logo { display: block; text-align: center; }
+}

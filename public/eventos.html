@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos | Estudio Canx</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fffbf0', 100: '#fef2c7', 200: '#fde047', 500: '#d99f07', 600: '#b48303', 700: '#855a0b', 900: '#422006' },
+                        success: '#22c55e',
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    animation: { 'fade-in-up': 'fadeInUp 0.5s ease-out forwards' },
+                    keyframes: { fadeInUp: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .search-input:focus { box-shadow: 0 0 0 4px rgba(217, 159, 7, 0.15); }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex overflow-hidden">
+
+    <aside class="hidden lg:flex w-72 bg-white border-r border-slate-200 flex-col fixed inset-y-0 z-20">
+        <div class="h-24 flex items-center px-8 border-b border-slate-50">
+            <div class="flex items-center gap-3 text-slate-900">
+                <div class="bg-brand-500 text-white p-2 rounded-lg"><i data-lucide="layers" class="w-6 h-6"></i></div>
+                <span class="text-xl font-extrabold tracking-tight">Estudio Canx</span>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 transition-colors"><i data-lucide="layout-dashboard" class="w-5 h-5"></i> Visão Geral</a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3.5 text-sm font-bold rounded-xl bg-brand-50 text-brand-600 border border-brand-100 transition-all shadow-sm"><i data-lucide="calendar-heart" class="w-5 h-5"></i> Eventos</a>
+            <a href="novo-pedido.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 transition-colors"><i data-lucide="plus-circle" class="w-5 h-5"></i> Novo Orçamento</a>
+            <a href="meus-pedidos.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 transition-colors"><i data-lucide="shopping-cart" class="w-5 h-5"></i> Meus Pedidos</a>
+            <a href="favoritos.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 transition-colors"><i data-lucide="heart" class="w-5 h-5"></i> Favoritos</a>
+            <div class="pt-6 pb-2"><div class="border-t border-slate-100"></div></div>
+            <a href="meu-perfil.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 transition-colors"><i data-lucide="user" class="w-5 h-5"></i> Meu Perfil</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col lg:ml-72 h-full overflow-y-auto relative">
+        <header class="lg:hidden sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-4 flex items-center justify-between">
+            <button class="p-2 -ml-2 text-slate-600" onclick="history.back()"><i data-lucide="arrow-left"></i></button>
+            <span class="font-extrabold text-slate-900">Eventos</span>
+            <div class="h-10 w-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm">U</div>
+        </header>
+
+        <div class="p-6 lg:p-10 max-w-7xl mx-auto w-full animate-fade-in-up pb-20">
+            
+            <div class="flex flex-col gap-6 mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Agenda de Eventos</h2>
+                    <p class="text-slate-500 mt-1">Descubra os próximos espetáculos ou explore o nosso histórico.</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-center">
+                    
+                    <div class="relative w-full md:w-96">
+                        <i data-lucide="search" class="absolute left-3 top-3.5 w-5 h-5 text-slate-400"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar evento, artista ou local..." onkeyup="aplicarFiltros()"
+                            class="search-input w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-slate-700 font-medium transition-all">
+                    </div>
+
+                    <div class="relative w-full md:w-auto">
+                        <i data-lucide="calendar" class="absolute left-3 top-3.5 w-5 h-5 text-slate-400"></i>
+                        <input type="date" id="dateInput" onchange="aplicarFiltros()"
+                            class="search-input w-full md:w-48 pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-slate-700 font-medium transition-all text-sm">
+                    </div>
+
+                    <div class="flex bg-slate-100 p-1 rounded-xl w-full md:w-auto ml-auto">
+                        <button onclick="mudarTab('futuros')" id="tab-futuros" class="flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-brand-500 shadow-sm transition-all">Próximos</button>
+                        <button onclick="mudarTab('passados')" id="tab-passados" class="flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition-all">Realizados</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                </div>
+
+            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-center">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4 text-slate-400">
+                    <i data-lucide="calendar-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Nenhum evento encontrado</h3>
+                <p class="text-slate-500 text-sm mt-1">Tente ajustar os filtros de pesquisa.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Dados Simulados (Mockup) - Depois virão da API
+        const eventosDB = [
+            { id: 1, nome: "Sunset Jazz Festival", artista: "Jimmy Dludlu", data: "2026-02-15", local: "Hotel Wimbe, Pemba", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800", status: "future" },
+            { id: 2, nome: "Conferência Tech Moz", artista: "Vários Speakers", data: "2026-03-10", local: "Centro Cultural", img: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800", status: "future" },
+            { id: 3, nome: "Casamento Real", artista: "DJ Faya", data: "2025-12-20", local: "Avani Resort", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800", status: "past" },
+            { id: 4, nome: "Festival da Praia", artista: "Mr. Bow", data: "2025-11-05", local: "Praia de Wimbe", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800", status: "past" }
+        ];
+
+        let tabAtual = 'futuros';
+
+        function mudarTab(tab) {
+            tabAtual = tab;
+            
+            // Atualiza visual dos botões
+            const btnFuturo = document.getElementById('tab-futuros');
+            const btnPassado = document.getElementById('tab-passados');
+            
+            if(tab === 'futuros') {
+                btnFuturo.className = "flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-brand-500 shadow-sm transition-all";
+                btnPassado.className = "flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition-all";
+            } else {
+                btnFuturo.className = "flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition-all";
+                btnPassado.className = "flex-1 px-6 py-2.5 rounded-lg text-sm font-bold text-white bg-brand-500 shadow-sm transition-all";
+            }
+            
+            aplicarFiltros();
+        }
+
+        function aplicarFiltros() {
+            const termo = document.getElementById('searchInput').value.toLowerCase();
+            const dataFiltro = document.getElementById('dateInput').value;
+            const grid = document.getElementById('eventsGrid');
+            const empty = document.getElementById('emptyState');
+
+            grid.innerHTML = '';
+
+            const filtrados = eventosDB.filter(e => {
+                // Filtro de Tab
+                if (tabAtual === 'futuros' && e.status !== 'future') return false;
+                if (tabAtual === 'passados' && e.status !== 'past') return false;
+
+                // Filtro de Texto
+                const matchTexto = e.nome.toLowerCase().includes(termo) || 
+                                   e.artista.toLowerCase().includes(termo) || 
+                                   e.local.toLowerCase().includes(termo);
+                
+                // Filtro de Data
+                const matchData = dataFiltro ? e.data === dataFiltro : true;
+
+                return matchTexto && matchData;
+            });
+
+            if (filtrados.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            } else {
+                empty.classList.add('hidden');
+            }
+
+            filtrados.forEach(e => {
+                const dataFormatada = new Date(e.data).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+                const badge = e.status === 'future' 
+                    ? `<span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-md">Em Breve</span>`
+                    : `<span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded-md">Realizado</span>`;
+
+                const btnText = e.status === 'future' ? 'Ver Detalhes' : 'Ver Fotos & Avaliar';
+                const btnIcon = e.status === 'future' ? 'arrow-right' : 'star';
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-brand-200 transition-all duration-300 group flex flex-col h-full">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${e.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-3 left-3">${badge}</div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-12">
+                                <p class="text-white font-bold text-lg truncate">${e.nome}</p>
+                                <p class="text-slate-300 text-xs flex items-center gap-1"><i data-lucide="mic-2" class="w-3 h-3"></i> ${e.artista}</p>
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <div class="flex items-start gap-3 mb-4">
+                                <div class="bg-brand-50 text-brand-600 p-2 rounded-lg text-center min-w-[50px]">
+                                    <span class="block text-xl font-bold leading-none">${new Date(e.data).getDate()}</span>
+                                    <span class="block text-[10px] uppercase font-bold">${new Date(e.data).toLocaleDateString('pt-PT', { month: 'short' })}</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900">${dataFormatada}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ${e.local}</p>
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-4 border-t border-slate-100">
+                                <a href="evento-detalhes.html?id=${e.id}" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-50 text-slate-600 font-bold text-sm hover:bg-brand-500 hover:text-white transition-all">
+                                    ${btnText} <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            aplicarFiltros();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Estudio Canx</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilos exclusivos do Admin (Badges e Tabelas específicas) */
+        .badge-soft { padding: 6px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+        .badge-soft-warning { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+        .badge-soft-success { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+        
+        /* Ajuste fino para a tabela do Admin */
+        .table-admin th { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; color: #64748b; background-color: #f8fafc; padding: 1rem; border-bottom: 1px solid #e2e8f0; }
+        .table-admin td { padding: 1rem; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar d-none d-lg-flex">
+            <div class="sidebar-header">
+                <a href="#" class="brand-area">
+                    <i data-lucide="layers"></i> Estudio Canx
+                    <span class="badge bg-dark ms-2" style="font-size: 0.6rem">ADMIN</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-content">
+                <nav class="d-flex flex-column gap-1">
+                    <a href="#" class="nav-item-dash active"><i data-lucide="layout-dashboard" size="20"></i> Visão Geral</a>
+                    <a href="#" class="nav-item-dash">
+                        <i data-lucide="inbox" size="20"></i> Pedidos 
+                        <span class="badge bg-danger ms-auto rounded-pill shadow-sm" style="font-size: 0.7rem">3</span>
+                    </a>
+                    <a href="#" class="nav-item-dash"><i data-lucide="package" size="20"></i> Inventário</a>
+                    <a href="#" class="nav-item-dash"><i data-lucide="users" size="20"></i> Clientes</a>
+                    <div class="my-2 border-top opacity-50"></div>
+                    <a href="#" class="nav-item-dash"><i data-lucide="settings" size="20"></i> Configurações</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout-full" onclick="logout()">
+                    <i data-lucide="log-out" size="18"></i> Sair do Painel
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="mobile-header d-lg-none">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-light border" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <span class="fw-bold text-success">Painel Admin</span>
+                </div>
+                <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;">A</div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
+                    <div>
+                        <h2 class="fw-bold mb-1">Visão Geral</h2>
+                        <p class="text-muted mb-0">Resumo da atividade do estúdio.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-white border bg-white shadow-sm d-flex align-items-center gap-2 text-muted fw-medium">
+                            <i data-lucide="download" size="18"></i> <span class="d-none d-md-inline">Exportar</span>
+                        </button>
+                        <button class="btn btn-dark d-flex align-items-center gap-2 fw-medium shadow-sm">
+                            <i data-lucide="plus" size="18"></i> <span class="d-none d-md-inline">Add Equipamento</span>
+                            <span class="d-md-none">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white border rounded-4 shadow-sm h-100 d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small fw-bold text-uppercase mb-1">Novos Pedidos</p>
+                                <h2 class="fw-bold mb-0 display-6">3</h2>
+                            </div>
+                            <div class="bg-warning bg-opacity-10 p-3 rounded-3 text-warning">
+                                <i data-lucide="inbox" size="28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white border rounded-4 shadow-sm h-100 d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small fw-bold text-uppercase mb-1">Próximos Eventos</p>
+                                <h2 class="fw-bold mb-0 display-6">8</h2>
+                            </div>
+                            <div class="bg-info bg-opacity-10 p-3 rounded-3 text-info">
+                                <i data-lucide="calendar" size="28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white border rounded-4 shadow-sm h-100 d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small fw-bold text-uppercase mb-1">Equipamentos Fora</p>
+                                <h2 class="fw-bold mb-0 display-6">24</h2>
+                            </div>
+                            <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success">
+                                <i data-lucide="speaker" size="28"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="card-header bg-white p-4 border-bottom">
+                        <h5 class="fw-bold mb-0">Pedidos Recentes</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-admin mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">ID</th>
+                                    <th>Cliente</th>
+                                    <th>Evento</th>
+                                    <th>Data</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-4">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-4 text-muted fw-medium">#1024</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">A</div>
+                                            <span class="fw-bold text-dark">Agostinho Sanli</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-medium text-dark">Concerto de Rock</div>
+                                        <div class="small text-muted">Line Array + Luzes</div>
+                                    </td>
+                                    <td class="text-muted">20 Out, 2026</td>
+                                    <td><span class="badge-soft badge-soft-warning"><i data-lucide="clock" size="12"></i> Pendente</span></td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-sm btn-white border shadow-sm text-dark fw-medium">Detalhes</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="ps-4 text-muted fw-medium">#1023</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">M</div>
+                                            <span class="fw-bold text-dark">Maria João</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-medium text-dark">Casamento Hotel</div>
+                                        <div class="small text-muted">Pacote Completo</div>
+                                    </td>
+                                    <td class="text-muted">15 Out, 2026</td>
+                                    <td><span class="badge-soft badge-soft-success"><i data-lucide="check-circle" size="12"></i> Aprovado</span></td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-sm btn-white border shadow-sm text-dark fw-medium">Detalhes</button>
+                                    </td>
+                                </tr>
+
+                                 <tr>
+                                    <td class="ps-4 text-muted fw-medium">#1022</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="bg-light text-secondary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 0.8rem;">C</div>
+                                            <span class="fw-bold text-dark">Carlos Manhique</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-medium text-dark">Conferência INS</div>
+                                        <div class="small text-muted">Som + Projetores</div>
+                                    </td>
+                                    <td class="text-muted">12 Out, 2026</td>
+                                    <td><span class="badge-soft badge-soft-warning"><i data-lucide="clock" size="12"></i> Pendente</span></td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-sm btn-white border shadow-sm text-dark fw-medium">Detalhes</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="adminMobileSidebar">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2 text-success">
+                <i data-lucide="layers"></i> Menu Admin
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <nav class="d-flex flex-column gap-1">
+                <a href="#" class="nav-item-dash active"><i data-lucide="layout-dashboard" size="20"></i> Visão Geral</a>
+                <a href="#" class="nav-item-dash"><i data-lucide="inbox" size="20"></i> Pedidos</a>
+                <a href="#" class="nav-item-dash"><i data-lucide="package" size="20"></i> Inventário</a>
+                <a href="#" class="nav-item-dash"><i data-lucide="users" size="20"></i> Clientes</a>
+                <a href="#" class="nav-item-dash"><i data-lucide="settings" size="20"></i> Configurações</a>
+            </nav>
+            <div class="mt-auto pt-3 border-top">
+                <button class="btn-logout-full" onclick="logout()">
+                    <i data-lucide="log-out" size="18"></i> Sair
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

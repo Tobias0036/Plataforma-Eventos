@@ -1,0 +1,723 @@
+/* public/css/style.css */
+
+/* --- 1. Variáveis & Tipografia --- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Identidade Estudio Canx */
+    --canx-primary: #047857;     /* Verde Esmeralda Escuro (Profissional) */
+    --canx-primary-hover: #065f46;
+    --canx-light: #d1fae5;       /* Verde muito suave para fundos */
+    --text-main: #1e293b;        /* Cinza escuro para leitura (não preto puro) */
+    --text-muted: #64748b;       /* Cinza médio para descrições */
+    --bg-body: #f8fafc;          /* Cinza quase branco */
+    --bg-white: #ffffff;
+    
+    /* UX Spacing & Radius */
+    --radius-card: 16px;
+    --radius-btn: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --shadow-hover: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    line-height: 1.6; /* Melhor legibilidade */
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    font-weight: 700;
+    letter-spacing: -0.02em; /* Aproximação moderna das letras */
+}
+
+/* --- 2. Navbar --- */
+.navbar-canx {
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--canx-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin: 0 10px;
+    transition: color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--canx-primary) !important;
+}
+
+/* --- 3. Hero Section (Topo) --- */
+.hero-section {
+    padding: 100px 0 80px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); /* Gradiente subtil verde->branco */
+}
+
+.hero-tag {
+    background-color: var(--canx-light);
+    color: var(--canx-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+/* --- 4. Componentes: Cards --- */
+.canx-card {
+    background: var(--bg-white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.canx-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--canx-light);
+}
+
+.icon-wrapper {
+    width: 50px;
+    height: 50px;
+    background-color: var(--canx-light);
+    color: var(--canx-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+/* --- 5. Componentes: Accordion (FAQ) --- */
+.accordion-item {
+    border: none;
+    margin-bottom: 1rem;
+    background: transparent;
+}
+
+.accordion-button {
+    background-color: var(--bg-white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-btn) !important;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-main);
+    font-weight: 600;
+    padding: 1.2rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--canx-light);
+    color: var(--canx-primary);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.2);
+}
+
+.accordion-body {
+    background-color: var(--bg-white);
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-bottom-left-radius: var(--radius-btn);
+    border-bottom-right-radius: var(--radius-btn);
+    color: var(--text-muted);
+}
+
+/* --- 6. Botões --- */
+.btn-primary-canx {
+    background-color: var(--canx-primary);
+    color: white;
+    padding: 12px 28px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    border: none;
+    transition: background 0.3s;
+}
+
+.btn-primary-canx:hover {
+    background-color: var(--canx-primary-hover);
+    color: white;
+}
+
+.btn-outline-canx {
+    border: 2px solid #e2e8f0;
+    color: var(--text-main);
+    padding: 10px 24px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.btn-outline-canx:hover {
+    border-color: var(--text-main);
+    background: transparent;
+}
+
+/* --- ATUALIZAÇÃO: Cards com Imagem --- */
+.canx-card {
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-card);
+    overflow: hidden; /* Para a imagem não sair do card */
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.canx-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.canx-card-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover; /* Garante que a foto preenche sem esticar */
+    background-color: #cbd5e1; /* Cor de fundo caso a img falhe */
+}
+
+.canx-card-body {
+    padding: 1.5rem;
+}
+
+/* --- NOVO: Footer Profissional (Dark) --- */
+.footer-canx {
+    background-color: #111827; /* Quase preto */
+    color: #94a3b8; /* Cinza claro para texto */
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.footer-title {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+}
+
+.footer-link {
+    color: #94a3b8;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.8rem;
+    transition: color 0.2s;
+}
+
+.footer-link:hover {
+    color: var(--canx-primary); /* Verde ao passar o rato */
+    padding-left: 5px; /* Pequeno movimento para a direita */
+}
+
+.social-icon-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    margin-right: 0.5rem;
+    transition: background 0.3s;
+}
+
+.social-icon-btn:hover {
+    background: var(--canx-primary);
+}
+
+/* --- NOVO: Secção Como Funciona --- */
+.step-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--canx-light); /* Verde muito claro */
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+/* --- ATUALIZAÇÃO: Footer Claro (Light Mode) --- */
+.footer-canx {
+    background-color: #f8fafc; /* Fundo muito claro (quase branco) */
+    color: var(--text-muted);
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    font-size: 0.95rem;
+    border-top: 1px solid #e2e8f0; /* Linha de separação subtil */
+}
+
+.footer-title {
+    color: var(--canx-primary); /* Títulos em Verde Esmeralda */
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+}
+
+.footer-link {
+    color: var(--text-main); /* Texto escuro para leitura fácil */
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.8rem;
+    transition: all 0.2s;
+}
+
+.footer-link:hover {
+    color: var(--canx-primary);
+    padding-left: 5px;
+}
+
+.social-icon-btn {
+    width: 40px;
+    height: 40px;
+    background: #e2e8f0; /* Fundo cinza claro */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--text-main);
+    margin-right: 0.5rem;
+    transition: all 0.3s;
+}
+
+.social-icon-btn:hover {
+    background: var(--canx-primary);
+    color: white; /* Fica verde com ícone branco ao passar o rato */
+    transform: translateY(-2px);
+}
+
+/* --- Offcanvas Personalizado (Mais largo) --- */
+.offcanvas-wide {
+    width: 500px !important; /* Mais largo que o padrão (400px) */
+}
+
+/* No telemóvel, ocupa a tela toda para melhor usabilidade */
+@media (max-width: 768px) {
+    .offcanvas-wide {
+        width: 100% !important;
+    }
+}
+
+/* --- LAYOUT DE AUTENTICAÇÃO (Split Screen) --- */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    width: 100%;
+}
+
+/* Lado Esquerdo (Imagem) */
+.auth-left {
+    flex: 1; /* Ocupa 50% ou o espaço disponível */
+    background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    color: white;
+}
+
+/* Overlay escuro para o texto ser legível sobre a imagem */
+.auth-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(4, 120, 87, 0.3), rgba(2, 6, 23, 0.9));
+    z-index: 1;
+}
+
+.auth-caption {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+}
+
+/* Lado Direito (Formulário) */
+.auth-right {
+    flex: 1;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Campo de Input Estilizado */
+.form-control-canx {
+    border: 1px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    transition: all 0.2s;
+}
+
+.form-control-canx:focus {
+    background-color: white;
+    border-color: var(--canx-primary);
+    box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.1);
+    outline: none;
+}
+
+/* Responsividade: No telemóvel, esconde a imagem */
+@media (max-width: 992px) {
+    .auth-left {
+        display: none;
+    }
+}
+
+/* --- NOVOS INPUTS FLUIDOS --- */
+.input-group-canx {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px; /* Mais arredondado */
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    padding: 4px;
+}
+
+/* Quando clica no input, a caixa inteira brilha */
+.input-group-canx:focus-within {
+    background-color: white;
+    border-color: var(--canx-primary);
+    box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.1);
+    transform: translateY(-1px);
+}
+
+.input-group-canx .input-icon {
+    padding: 0 12px;
+    color: #94a3b8; /* Cinza suave */
+    display: flex;
+    align-items: center;
+}
+
+/* O campo de texto em si fica transparente */
+.input-group-canx input {
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+    width: 100%;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.input-group-canx input:focus {
+    outline: none; /* Remove o azul padrão feio */
+    box-shadow: none;
+}
+
+.toggle-password {
+    cursor: pointer;
+    padding: 0 12px;
+    color: #94a3b8;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--canx-primary);
+}
+
+/* --- IMAGENS DE FUNDO MELHORADAS (Contraste) --- */
+.auth-left {
+    /* Imagem de um palco escuro com luzes verdes/azuis */
+    background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop'); 
+}
+
+.auth-left-register {
+    /* Imagem técnica escura (mesa de som) */
+    background-image: url('https://images.unsplash.com/photo-1571330735066-03aaa9429d89?q=80&w=1000&auto=format&fit=crop');
+}
+
+/* Overlay mais forte para garantir leitura do texto */
+.auth-left::before {
+    background: linear-gradient(to bottom, rgba(2, 6, 23, 0.4), rgba(2, 6, 23, 0.95));
+}
+
+/* --- BARRA DE FORÇA DA SENHA --- */
+.password-strength-container {
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.strength-meter {
+    height: 4px;
+    background-color: #e2e8f0; /* Cinza claro (fundo) */
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.strength-meter-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #ef4444; /* Começa vermelho */
+    border-radius: 2px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* Cores dos Níveis */
+.strength-weak { background-color: #ef4444; }   /* Vermelho */
+.strength-medium { background-color: #f59e0b; } /* Laranja/Amarelo */
+.strength-strong { background-color: #10b981; } /* Verde Esmeralda (Sucesso) */
+
+/* public/css/dashboard.css */
+
+:root {
+    --sidebar-width: 280px;
+    --header-height: 70px;
+    --canx-primary: #047857;
+    --bg-light: #f1f5f9;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden; /* Evita scroll lateral indesejado */
+}
+
+/* --- LAYOUT GERAL --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR (Desktop) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: #064e3b; /* Verde muito escuro/Profissional */
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+/* Links da Sidebar */
+.nav-link-dash {
+    color: #a7f3d0; /* Verde claro suave */
+    text-decoration: none;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-link-dash:hover, .nav-link-dash.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.brand-dash {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- ÁREA DE CONTEÚDO PRINCIPAL --- */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width); /* Empurra o conteúdo para não ficar baixo da sidebar */
+    padding: 2rem;
+    transition: margin-left 0.3s ease;
+}
+
+/* --- HEADER MOBILE (Só aparece em telas pequenas) --- */
+.mobile-header {
+    display: none; /* Escondido no PC */
+    background: white;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* --- RESPONSIVIDADE (Mobile/Tablet) --- */
+@media (max-width: 992px) {
+    /* 1. Esconde a Sidebar Fixa */
+    .sidebar {
+        transform: translateX(-100%); /* Move para fora da tela */
+        display: none; /* Remove do layout */
+    }
+
+    /* 2. Conteúdo ocupa tudo */
+    .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    /* 3. Mostra o Header Mobile */
+    .mobile-header {
+        display: flex;
+    }
+}
+
+/* --- CARTÕES DO DASHBOARD --- */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    border: 1px solid #e2e8f0;
+    height: 100%;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+/* --- SECÇÃO DE VÍDEOS (PORTFÓLIO) --- */
+.video-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 16/9; /* Garante formato de vídeo retangular */
+}
+
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.video-card:hover .video-thumbnail {
+    transform: scale(1.05); /* Zoom suave ao passar o rato */
+}
+
+/* O Overlay Escuro */
+.video-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.video-card:hover .video-overlay {
+    background: rgba(0, 0, 0, 0.1); /* Clareia ao passar o rato */
+}
+
+/* Botão Play */
+.btn-play {
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--canx-primary);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    animation: pulse-white 2s infinite;
+    transition: transform 0.3s;
+}
+
+.video-card:hover .btn-play {
+    transform: scale(1.1);
+    background-color: var(--canx-primary);
+    color: white;
+}
+
+@keyframes pulse-white {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* --- PERSONALIZAÇÃO DO CARROSSEL DE VÍDEOS --- */
+#carouselPortfolio .carousel-control-prev,
+#carouselPortfolio .carousel-control-next {
+    width: 5%; /* Área de clique menor */
+    opacity: 1; /* Sempre visível */
+}
+
+/* Ícones das setas em Verde */
+#carouselPortfolio .carousel-control-prev-icon,
+#carouselPortfolio .carousel-control-next-icon {
+    /* Truque para mudar a cor do ícone SVG do Bootstrap para o nosso verde */
+    filter: invert(31%) sepia(91%) saturate(1352%) hue-rotate(136deg) brightness(94%) contrast(92%);
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Fundo subtil ao passar o rato nas setas */
+#carouselPortfolio .carousel-control-prev:hover,
+#carouselPortfolio .carousel-control-next:hover {
+    background: rgba(4, 120, 87, 0.1); /* Verde muito claro transparente */
+}
+
+/* Indicadores (bolinhas em baixo) */
+#carouselPortfolio .carousel-indicators [data-bs-target] {
+    background-color: var(--canx-primary);
+    height: 4px;
+    border-radius: 4px;
+}

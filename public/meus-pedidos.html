@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos | Estudio Canx</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fffbf0', 100: '#fef2c7', 200: '#fde047', 500: '#d99f07', 600: '#b48303', 700: '#855a0b', 900: '#422006' },
+                        success: '#22c55e',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    animation: { 'fade-in-up': 'fadeInUp 0.5s ease-out forwards' },
+                    keyframes: { fadeInUp: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Toastify Mobile Fix */
+        .toastify {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600;
+            padding: 12px 20px; border-radius: 10px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 10px; max-width: 400px;
+        }
+        .toast-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        @media (max-width: 640px) {
+            .toastify { max-width: 90vw; left: 50%; transform: translateX(-50%); top: 20px; right: auto; font-size: 13px; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 h-screen flex overflow-hidden">
+
+    <aside class="hidden lg:flex w-72 bg-white border-r border-slate-200 flex-col fixed inset-y-0 z-20">
+        <div class="h-24 flex items-center px-8 border-b border-slate-50">
+            <div class="flex items-center gap-3 text-slate-900">
+                <div class="bg-brand-500 text-white p-2 rounded-lg shadow-lg shadow-brand-500/30">
+                    <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight">Estudio Canx</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors group">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i> Visão Geral
+            </a>
+            <a href="novo-pedido.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors group">
+                <i data-lucide="plus-circle" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i> Novo Orçamento
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3.5 text-sm font-bold rounded-xl bg-brand-50 text-brand-600 border border-brand-100 transition-all shadow-sm">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i> Meus Pedidos
+            </a>
+            <a href="favoritos.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors group">
+                <i data-lucide="heart" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i> Favoritos
+            </a>
+            <a href="eventos.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors group">
+                <i data-lucide="shopping-cart" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i> Eventos
+            </a>
+            
+            <div class="pt-6 pb-2"><div class="border-t border-slate-100"></div></div>
+
+            <a href="meu-perfil.html" class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-colors group">
+                <i data-lucide="user" class="w-5 h-5 group-hover:text-brand-500 transition-colors"></i> Meu Perfil
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-50">
+            <button onclick="openLogoutModal()" class="flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-slate-500 bg-slate-50 hover:bg-red-50 hover:text-red-600 rounded-xl transition-all border border-slate-100 hover:border-red-100">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Sair
+            </button>
+        </div>
+    </aside>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity opacity-0 lg:hidden" onclick="toggleMobileMenu()"></div>
+    <div id="mobileMenuPanel" class="fixed inset-y-0 left-0 w-72 bg-white z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col lg:hidden">
+        <div class="h-24 flex items-center px-6 border-b border-slate-50 justify-between">
+            <div class="flex items-center gap-3 text-slate-900">
+                <div class="bg-brand-500 text-white p-2 rounded-lg">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight">Estudio Canx</span>
+            </div>
+            <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Visão Geral
+            </a>
+            <a href="novo-pedido.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i> Novo Orçamento
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-sm font-bold bg-brand-50 text-brand-600 rounded-xl">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i> Meus Pedidos
+            </a>
+            <a href="favoritos.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50">
+                <i data-lucide="heart" class="w-5 h-5"></i> Favoritos
+            </a>
+            <a href="eventos.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50">
+                <i data-lucide="heart" class="w-5 h-5"></i> Eventos
+            </a>
+            <div class="pt-4 pb-2"><div class="border-t border-slate-100"></div></div>
+            <a href="meu-perfil.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-500 rounded-xl hover:bg-slate-50">
+                <i data-lucide="user" class="w-5 h-5"></i> Meu Perfil
+            </a>
+        </nav>
+        <div class="p-6 border-t border-slate-50">
+            <button onclick="openLogoutModal()" class="flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-red-600 bg-red-50 rounded-xl">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Sair
+            </button>
+        </div>
+    </div>
+
+    <main class="flex-1 flex flex-col lg:ml-72 h-full overflow-y-auto relative">
+        
+        <header class="lg:hidden sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button class="p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <span class="font-extrabold text-slate-900">Histórico</span>
+            </div>
+            <div class="h-10 w-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold border border-brand-200" id="mobileAvatar">U</div>
+        </header>
+
+        <div class="p-6 lg:p-10 max-w-7xl mx-auto w-full animate-fade-in-up">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl lg:text-3xl font-bold text-slate-900">Meus Pedidos</h2>
+                    <p class="text-slate-500 mt-1">Acompanhe o estado dos seus orçamentos.</p>
+                </div>
+                <a href="novo-pedido.html" class="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-green-500/20 transition-all hover:-translate-y-0.5">
+                    <i data-lucide="plus" class="w-5 h-5"></i> Novo
+                </a>
+            </div>
+
+            <div class="flex gap-2 border-b border-slate-200 mb-6 overflow-x-auto pb-1">
+                <button onclick="filtrarStatus('todos', this)" class="tab-btn active px-5 py-2.5 text-sm font-bold border-b-2 border-brand-500 text-brand-600 transition-colors whitespace-nowrap">Todos</button>
+                <button onclick="filtrarStatus('pendente', this)" class="tab-btn px-5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors whitespace-nowrap">Pendentes</button>
+                <button onclick="filtrarStatus('aprovado', this)" class="tab-btn px-5 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors whitespace-nowrap">Aprovados</button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4">ID</th>
+                                <th class="px-6 py-4">Evento / Local</th>
+                                <th class="px-6 py-4">Data</th>
+                                <th class="px-6 py-4">Equipamentos</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4 text-right">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pedidosTableBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                            <tr><td colspan="6" class="px-6 py-10 text-center text-slate-400">A carregar pedidos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm transition-opacity opacity-0 flex items-center justify-center p-4">
+        <div id="modalPanel" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+                <h3 class="text-xl font-bold text-slate-900">Pedido #<span id="detailId"></span></h3>
+                <button onclick="fecharModal()" class="p-2 bg-slate-50 hover:bg-slate-100 rounded-full text-slate-500 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div id="modalLoading" class="hidden flex justify-center py-10">
+                    <svg class="animate-spin h-8 w-8 text-brand-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                </div>
+                <div id="modalContent">
+                    <div class="flex justify-between items-start bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6">
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-600" id="detailEvento"></h4>
+                            <div class="flex items-center gap-2 text-slate-500 text-sm mt-1">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i> <span id="detailLocal"></span>
+                            </div>
+                        </div>
+                        <div id="detailStatusBadge"></div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Data</p>
+                            <p class="font-semibold text-slate-800 mt-1" id="detailData"></p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Horário</p>
+                            <p class="font-semibold text-slate-800 mt-1" id="detailHorario"></p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Público</p>
+                            <p class="font-semibold text-slate-800 mt-1" id="detailPublico"></p>
+                        </div>
+                    </div>
+                    <div id="detailObsBlock" class="mb-6 hidden">
+                        <p class="text-xs font-bold text-slate-400 uppercase mb-2">Observações</p>
+                        <p class="text-sm text-slate-600 bg-yellow-50 border border-yellow-100 p-3 rounded-lg italic" id="detailObs"></p>
+                    </div>
+                    <h5 class="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-100">Equipamentos Solicitados</h5>
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 font-semibold">
+                                <tr><th class="px-4 py-2">Item</th><th class="px-4 py-2">Categoria</th><th class="px-4 py-2 text-center">Qtd</th></tr>
+                            </thead>
+                            <tbody id="detailItemsList" class="divide-y divide-slate-100 text-slate-700 bg-white">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl">
+                <button onclick="fecharModal()" class="w-full py-2.5 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-100 transition-colors shadow-sm">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logoutModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm transition-opacity opacity-0 flex items-center justify-center p-4">
+        <div id="logoutPanel" class="bg-white w-full max-w-sm rounded-2xl shadow-2xl transform scale-95 transition-transform duration-200 p-6 text-center">
+            <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="log-out" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Tem a certeza?</h3>
+            <p class="text-slate-500 text-sm mb-6">Deseja mesmo terminar a sua sessão? Terá de fazer login novamente.</p>
+            <div class="flex gap-3">
+                <button onclick="closeLogoutModal()" class="flex-1 py-2.5 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-colors">Cancelar</button>
+                <button onclick="confirmLogout()" class="flex-1 py-2.5 bg-red-500 text-white font-bold rounded-xl hover:bg-red-600 transition-colors shadow-lg shadow-red-500/20">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let todosPedidos = []; 
+
+        // --- MENU MOBILE ---
+        const menuOverlay = document.getElementById('mobileMenuOverlay');
+        const menuPanel = document.getElementById('mobileMenuPanel');
+
+        function toggleMobileMenu() {
+            if (menuOverlay.classList.contains('hidden')) {
+                menuOverlay.classList.remove('hidden');
+                setTimeout(() => { menuOverlay.classList.remove('opacity-0'); menuPanel.classList.remove('-translate-x-full'); }, 10);
+            } else {
+                menuOverlay.classList.add('opacity-0'); menuPanel.classList.add('-translate-x-full');
+                setTimeout(() => { menuOverlay.classList.add('hidden'); }, 300);
+            }
+        }
+
+        // --- TOASTIFY ---
+        function showToast(message, type = 'success') {
+            const iconSvg = type === 'success' ? `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="toast-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="toast-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>`;
+            let bg = type === 'success' ? "linear-gradient(135deg, #059669, #10b981)" : "linear-gradient(135deg, #b48303, #fbbf24)";
+            Toastify({ text: `<div style="display: flex; align-items: center; gap: 12px;">${iconSvg}<span class="toast-text">${message}</span></div>`, escapeMarkup: false, duration: 3000, close: true, gravity: "top", position: "right", stopOnFocus: true, style: { background: bg, color: "#fff" }, className: "toast-close" }).showToast();
+        }
+
+        // --- LOGOUT MODAL ---
+        const logoutModal = document.getElementById('logoutModal');
+        const logoutPanel = document.getElementById('logoutPanel');
+
+        function openLogoutModal() {
+            if (!menuPanel.classList.contains('-translate-x-full')) toggleMobileMenu();
+            logoutModal.classList.remove('hidden');
+            setTimeout(() => { logoutModal.classList.remove('opacity-0'); logoutPanel.classList.remove('scale-95'); logoutPanel.classList.add('scale-100'); }, 10);
+        }
+
+        function closeLogoutModal() {
+            logoutModal.classList.add('opacity-0'); logoutPanel.classList.remove('scale-100'); logoutPanel.classList.add('scale-95'); setTimeout(() => { logoutModal.classList.add('hidden'); }, 200);
+        }
+
+        function confirmLogout() {
+            closeLogoutModal(); showToast('A terminar sessão...', 'brand');
+            setTimeout(() => { localStorage.removeItem('token'); window.location.href = 'index.html'; }, 1000);
+        }
+        function logout() { openLogoutModal(); }
+
+        // --- APP LOGIC ---
+        async function carregarMeusPedidos() {
+            const token = localStorage.getItem('token');
+            if (!token) { window.location.href = 'login.html'; return; }
+            try {
+                const userResp = await fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
+                if(userResp.ok) { const user = await userResp.json(); const el = document.getElementById('mobileAvatar'); if(el) el.innerText = user.nome.charAt(0).toUpperCase(); }
+                const response = await fetch('http://localhost:3000/api/shop/pedidos', { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!response.ok) throw new Error('Erro');
+                todosPedidos = await response.json();
+                renderizarTabela(todosPedidos);
+            } catch (error) { console.error(error); document.getElementById('pedidosTableBody').innerHTML = `<tr><td colspan="6" class="text-center text-red-500 py-10">Erro de conexão. Tente novamente.</td></tr>`; }
+        }
+
+        function renderizarTabela(lista) {
+            const tbody = document.getElementById('pedidosTableBody');
+            tbody.innerHTML = '';
+            if (lista.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="text-center text-slate-400 py-10">Nenhum pedido encontrado.</td></tr>`; return; }
+            lista.forEach(p => {
+                const dataFormatada = new Date(p.data_evento).toLocaleDateString('pt-PT');
+                let resumoEquip = p.Equipamentos && p.Equipamentos.length > 0 ? p.Equipamentos.map(e => e.nome).join(', ') : 'Sem itens';
+                let statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200">Pendente</span>`;
+                if(p.status === 'aprovado') statusBadge = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 border border-green-200">Aprovado</span>`;
+                tbody.innerHTML += `<tr class="hover:bg-slate-50 transition-colors border-b border-slate-100"><td class="px-6 py-4 font-bold text-slate-400">#${p.id}</td><td class="px-6 py-4"><div class="font-bold text-slate-800 truncate w-40">${p.tipo_evento}</div><div class="text-xs text-slate-500 truncate w-40 flex items-center gap-1 mt-0.5"><i data-lucide="map-pin" class="w-3 h-3"></i> ${p.localizacao}</div></td><td class="px-6 py-4">${dataFormatada}</td><td class="px-6 py-4"><span class="text-slate-500 text-xs truncate w-48 block" title="${resumoEquip}">${resumoEquip}</span></td><td class="px-6 py-4">${statusBadge}</td><td class="px-6 py-4 text-right"><button onclick="verDetalhes(${p.id})" class="text-slate-400 hover:text-brand-600 hover:bg-brand-50 p-2 rounded-lg transition-all border border-slate-200 hover:border-brand-200"><i data-lucide="eye" class="w-4 h-4"></i></button></td></tr>`;
+            });
+            lucide.createIcons();
+        }
+
+        function filtrarStatus(status, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active', 'border-brand-500', 'text-brand-600'); b.classList.add('border-transparent', 'text-slate-500'); });
+            btn.classList.remove('border-transparent', 'text-slate-500'); btn.classList.add('active', 'border-brand-500', 'text-brand-600');
+            renderizarTabela(status === 'todos' ? todosPedidos : todosPedidos.filter(p => p.status === status));
+        }
+
+        const modalOverlay = document.getElementById('modalOverlay'); const modalPanel = document.getElementById('modalPanel');
+        function abrirModal() { modalOverlay.classList.remove('hidden'); setTimeout(() => { modalOverlay.classList.remove('opacity-0'); modalPanel.classList.remove('scale-95'); modalPanel.classList.add('scale-100'); }, 10); }
+        function fecharModal() { modalOverlay.classList.add('opacity-0'); modalPanel.classList.remove('scale-100'); modalPanel.classList.add('scale-95'); setTimeout(() => { modalOverlay.classList.add('hidden'); }, 300); }
+
+        async function verDetalhes(id) {
+            abrirModal(); document.getElementById('modalLoading').classList.remove('hidden'); document.getElementById('modalContent').classList.add('hidden');
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`http://localhost:3000/api/shop/pedidos/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const p = await res.json();
+                document.getElementById('detailId').innerText = p.id; document.getElementById('detailEvento').innerText = p.tipo_evento; document.getElementById('detailLocal').innerText = p.localizacao; document.getElementById('detailData').innerText = new Date(p.data_evento).toLocaleDateString('pt-PT'); document.getElementById('detailHorario').innerText = `${p.hora_inicio.slice(0,5)} - ${p.hora_fim.slice(0,5)}`; document.getElementById('detailPublico').innerText = p.publico_estimado || '-';
+                let statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200">Pendente</span>`;
+                if(p.status === 'aprovado') statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 border border-green-200">Aprovado</span>`;
+                document.getElementById('detailStatusBadge').innerHTML = statusBadge;
+                const obsBlock = document.getElementById('detailObsBlock'); if(p.observacoes) { obsBlock.classList.remove('hidden'); document.getElementById('detailObs').innerText = p.observacoes; } else { obsBlock.classList.add('hidden'); }
+                const list = document.getElementById('detailItemsList'); list.innerHTML = '';
+                if(p.Equipamentos?.length > 0) { p.Equipamentos.forEach(e => { list.innerHTML += `<tr><td class="px-4 py-3 font-medium text-slate-800">${e.nome}</td><td class="px-4 py-3 text-slate-500 text-xs">${e.categoria}</td><td class="px-4 py-3 text-center font-bold">${e.PedidoItem.quantidade}</td></tr>`; }); } else { list.innerHTML = `<tr><td colspan="3" class="text-center text-slate-400 py-4 text-xs italic">Nenhum equipamento.</td></tr>`; }
+                document.getElementById('modalLoading').classList.add('hidden'); document.getElementById('modalContent').classList.remove('hidden'); lucide.createIcons();
+            } catch (error) { console.error(error); showToast("Erro ao carregar.", "brand"); fecharModal(); }
+        }
+        document.addEventListener('DOMContentLoaded', carregarMeusPedidos);
+    </script>
+</body>
+</html>
